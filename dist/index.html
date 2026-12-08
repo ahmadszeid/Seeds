@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today · Seeds</title>
+<style>
+:root{color-scheme:light;--ink:#243b30;--muted:#536458;--paper:#fbf8f1;--line:#dedfd3;--green:#315541}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:0 24px} header{border-bottom:1px solid var(--line)} header .wrap,nav,.filters,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap} header .wrap{justify-content:space-between;min-height:70px}.brand{font:28px Georgia,serif}
+button,select,input,textarea{font:inherit}button,select{color:var(--ink);border:1px solid var(--line);background:#fffdf8;border-radius:7px;padding:8px 13px}button{cursor:pointer}button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}a{color:var(--green)}
+.hero{background:#e5ebdf;padding:40px 36px;margin:28px 0;border-radius:14px}h1,h2,h3,p{margin-top:0}h1{font:clamp(42px,7vw,70px)/1 Georgia,serif;margin-bottom:12px}h2{font:32px Georgia,serif}h3{font:27px/1.2 Georgia,serif;margin:10px 0}article[lang=ar] h3{font-family:system-ui,sans-serif}.hero p{margin:0;color:var(--muted)}
+.filters{margin-bottom:22px}.filters label{display:flex;align-items:center;gap:8px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere} small,.muted,footer{color:var(--muted)} .actions{margin-top:12px}
+footer{padding:24px 0 40px}form{display:grid;gap:12px;max-width:650px;margin-bottom:22px}form label{display:grid;gap:5px}input,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px;background:#fffdf8;color:var(--ink)}.notice{margin:14px 0}audio,video{width:100%;margin-top:14px}video{background:#243b30;max-height:360px;border-radius:8px}.media-card{border-top:3px solid #7f9980}.quote-card{background:#e5ebdf}.quote-card blockquote{margin:14px 0 18px;font-size:1.2rem}.media-note{margin:12px 0 0}.media-actions{margin-bottom:16px}iframe{width:100%;aspect-ratio:16/9;border:0;margin:14px 0 0}.queue{display:grid;gap:12px} [hidden]{display:none!important}
+@media(max-width:640px){.wrap{padding:0 16px}.cards{grid-template-columns:1fr}.hero{padding:28px 20px}header .wrap{padding-block:12px}}
+
+.video-preview{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;background:#233b30;color:#fff;padding:0;border:0}
+.video-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-play{z-index:1;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:#16291fe8;color:white;font-size:1.4rem}
+.video-close{display:none}.video-preview[aria-expanded=true]{width:auto;aspect-ratio:auto;padding:8px 13px}
+.video-preview[aria-expanded=true] img,.video-preview[aria-expanded=true] .video-play{display:none}
+.video-preview[aria-expanded=true] .video-close{display:inline}
+</style>
+<header><div class="wrap"><strong class="brand">Seeds</strong><nav aria-label="Main"><button type="button" id="open-sources">Sources</button><button type="button" data-view="today" aria-pressed="true">Today</button><button type="button" data-view="saved" aria-pressed="false">Saved</button><button type="button" data-view="explore">Explore</button><button type="button" data-view="courses">Courses</button><button type="button" data-view="marketplace">Marketplace</button><button type="button" data-view="community">Community</button><button type="button" data-view="editor" aria-pressed="false">Editorial inbox</button></nav></div></header>
+<main class="wrap">
+<section id="hosted-sources" hidden>
+<div class="hero"><h1>Sources</h1><p>Follow a YouTube channel to collect its recent videos in Today. Facebook and Instagram profiles below open on their original platforms.</p></div>
+<form id="channel-form"><label>YouTube channel or feed URL <input name="url" placeholder="https://www.youtube.com/channel/UC…" type="url" required></label><button type="submit">Follow source</button></form>
+<button id="refresh-channels" type="button">Check now</button>
+<p id="channel-status" role="status"></p><div id="channel-list" class="queue"></div>
+<section id="facebook-sources"><h2>Facebook sources</h2><p>Automatic imports begin after the app has approved Page access.</p><div class="queue"><article><a href="https://www.facebook.com/elcoachianoo" target="_blank" rel="noopener noreferrer">elcoachianoo</a><p>Needs Facebook access</p></article><article><a href="https://www.facebook.com/drjasemcom" target="_blank" rel="noopener noreferrer">drjasemcom</a><p>Needs Facebook access</p></article><article><a href="https://www.facebook.com/ahmadalkhattabjo1" target="_blank" rel="noopener noreferrer">ahmadalkhattabjo1</a><p>Needs Facebook access</p></article><article><a href="https://www.facebook.com/Kydzzo" target="_blank" rel="noopener noreferrer">Kydzzo</a><p>Needs Facebook access</p></article></div></section>
+<section id="instagram-sources"><h2>Instagram sources</h2><div class="queue"><article><a href="https://www.instagram.com/drmostafa/" target="_blank" rel="noopener noreferrer">@drmostafa</a><p>Needs Instagram access</p></article><article><a href="https://www.instagram.com/lamiatatari/" target="_blank" rel="noopener noreferrer">@lamiatatari</a><p>Needs Instagram access</p></article></div></section>
+</section><section id="reader">
+<div class="hero"><h1 id="heading">Today</h1><p id="description">Practical ideas for raising children, grounded in Muslim tradition and open to every family.</p></div>
+<div class="filters">
+<label>Format <select id="media-format"><option value="all">All formats</option><option value="video">Video</option><option value="audio">Audio</option></select></label>
+</div>
+<label id="search-label" hidden>Find advice <input id="search" type="search" dir="auto"></label><div class="cards" id="cards"></div><footer id="end"></footer>
+</section>
+<section id="feature" hidden></section>
+<section id="editor" hidden>
+<div class="hero"><h1>Editorial inbox</h1><p>Draft and publish cards in this browser for a local preview.</p></div>
+<form id="sign-in" hidden><label>Editor key <input name="key" type="password" required></label><button type="submit">Sign in</button><p id="auth-status" role="status"></p></form>
+<div id="editor-tools">
+<button id="sign-out" type="button" hidden>Sign out</button>
+<form id="draft">
+<label>Link <input name="url" type="url" required placeholder="https://…"></label>
+<label>Notes <textarea name="body" maxlength="800" rows="4" dir="auto" placeholder="Optional"></textarea></label>
+<label>Format <select name="format"><option value="video">Video</option><option value="audio">Audio</option></select></label>
+<details><summary>Add an audio version to a video</summary>
+<label>Direct audio file link <input name="audioVersion" type="url" placeholder="https://…"></label>
+<small>Use an audio file you have permission to share.</small></details>
+<button class="primary" type="submit">Save draft</button>
+</form>
+<p class="notice" id="notice" role="status"></p>
+<section id="follow-sources"><h2>Follow a source</h2>
+<form id="follow-form"><label>YouTube channel link <input name="url" type="url" required placeholder="https://www.youtube.com/channel/UC…"></label>
+<button type="submit">Follow channel</button></form>
+<p id="source-status" role="status"></p><div id="source-list"></div></section>
+<h2>Publishing queue</h2><div class="queue" id="queue"></div>
+<section id="moderation" hidden><h2>Moderation queue</h2><div class="queue" id="reports"></div><h2>Reported posts</h2><div class="queue" id="flagged"></div></section><section id="listing-editor" hidden></section>
+</div>
+</section>
+</main>
+<script type="module" src="./app.js?v=community-qa"></script>
+</html>
